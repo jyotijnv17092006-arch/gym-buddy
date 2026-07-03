@@ -1,0 +1,148 @@
+{
+  "app_name": "Gym Buddy",
+  "personality": "7 Dark-First Utility DARK",
+  "personality_one_liner": "A sharp, high-contrast, tactical command-center designed for rapid tracking and live performance, grounded in deep obsidian and high-energy orange.",
+  "color": {
+    "surface": "#121212",
+    "onSurface": "#F4F4F5",
+    "surfaceSecondary": "#1C1C1E",
+    "onSurfaceSecondary": "#A1A1AA",
+    "surfaceTertiary": "#27272A",
+    "onSurfaceTertiary": "#D4D4D8",
+    "surfaceInverse": "#F4F4F5",
+    "onSurfaceInverse": "#121212",
+    "brand": "#FF5E1A",
+    "brandPrimary": "#FF5E1A",
+    "onBrandPrimary": "#121212",
+    "brandSecondary": "#CC4B15",
+    "onBrandSecondary": "#F4F4F5",
+    "brandTertiary": "rgba(255, 94, 26, 0.12)",
+    "onBrandTertiary": "#FF5E1A",
+    "success": "#10B981",
+    "onSuccess": "#FFFFFF",
+    "warning": "#F59E0B",
+    "onWarning": "#121212",
+    "error": "#EF4444",
+    "onError": "#FFFFFF",
+    "info": "#3B82F6",
+    "onInfo": "#FFFFFF",
+    "border": "#27272A",
+    "borderStrong": "#3F3F46",
+    "divider": "#27272A"
+  },
+  "typography": {
+    "displayFontFamily": "Barlow Condensed",
+    "textFontFamily": "DM Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous spacing around components but highly compact within metric groups. Use dividers instead of shadows.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 0,
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": [],
+    "dont's": [
+      "No glass on data-dense screens",
+      "No blur effects - prefer sharp lines and high contrast"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Onboarding",
+      "purpose": "Collect user fitness data (height, weight, goal) and hand off to AI.",
+      "states": {
+        "loading": "Full screen dark overlay with a glowing primary-colored spinner and dynamic AI text ('Analyzing metrics...', 'Calibrating your plan...').",
+        "empty": "N/A",
+        "error": "Standard readable message + Retry button overlay."
+      },
+      "layout": "Step-by-step full-bleed wizard. Large Condensed typography for the question. Sticky primary 'Next' button pinned at the bottom. Use a linear step progress indicator at the top. Dark moody image backgrounds with heavy gradient scrims (bottom 40% opaque surface) behind content."
+    },
+    {
+      "name": "Dashboard",
+      "purpose": "Central navigation hub for today's plan, quick actions, and streak tracking.",
+      "states": {
+        "loading": "Skeleton loaders for the today's plan card and metric modules.",
+        "empty": "Empty state illustration + text: 'No workout scheduled for today. Rest up!'",
+        "error": "Error loading plan. Retry button."
+      },
+      "layout": "Header contains profile and the Streak Indicator (Flame icon + count next to 'Active Streak'). Below header: Horizontal week progress bar. Main area: Large 'Today\\'s Workout' hero card layered over an athletic texture, featuring large metrics. Secondary area: Quick log buttons for diet and manual weight. Use sharp containers with 1pt borders instead of shadows."
+    },
+    {
+      "name": "Plan Detail",
+      "purpose": "Displays AI-generated exercises, sets, reps, and diet macros.",
+      "states": {
+        "loading": "Centered spinner.",
+        "empty": "N/A",
+        "error": "Error loading workout. Retry button."
+      },
+      "layout": "Single-page scroll. Header has a large Barlow Condensed title + category tag. Below: Row container displaying Calories, Protein, and duration targets. The list of exercises uses stacked modules separated by structural 1pt borders. Each exercise lists Sets/Reps clearly in mono/condensed style. Persistent sticky 'Start Workout' / 'Log as Complete' button anchored at the bottom."
+    },
+    {
+      "name": "Progress",
+      "purpose": "Track weight trends and history of completed workouts.",
+      "states": {
+        "loading": "Skeleton graph.",
+        "empty": "No data yet. 'Complete a workout to see progress.'",
+        "error": "Error fetching history."
+      },
+      "layout": "Top section: High-contrast line graph for weight trend across a dark grid. Mid section: BMI/BMR stats in compact metric squares (2-col grid). Bottom: Vertical chronological status tracker showing completed workouts. No visual fluff, purely functional data display."
+    }
+  ],
+  "images": {
+    "onboarding_hero": {
+      "url": "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxydW5uaW5nJTIwZGFyayUyMG5pZ2h0JTIwc2lsaG91ZXR0ZXxlbnwwfHx8fDE3ODMwODQ2OTl8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "silhouette of three women running on grey concrete road"
+    },
+    "dashboard_hero_bg": {
+      "url": "https://images.unsplash.com/photo-1517241034903-9a4c3ab12f00?crop=entropy&cs=srgb&fm=jpg&ixid=M3w7NTY2NjZ8MHwxfHNlYXJjaHwxfHxkYXJrJTIwYWJzdHJhY3QlMjBhdGhsZXRpYyUyMHRleHR1cmV8ZW58MHx8fHwxNzgzMDg0Njk5fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "a black and white photo of a bunch of wavy shapes"
+    },
+    "plan_detail_cover": {
+      "url": "https://images.unsplash.com/photo-1637430308606-86576d8fef3c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxkYXJrJTIwbW9vZHklMjBmaXRuZXNzJTIwZ3ltJTIwd29ya291dHxlbnwwfHx8fDE3ODMwODQ2OTl8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "a gym with a row of exercise machines"
+    }
+  },
+  "instructions_to_main_agent": [
+    "No glassmorphism. This is a Dark-First Utility app. Use solid dark surfaces (`surfaceSecondary`, `surfaceTertiary`) and structural borders (1pt max) to create visual hierarchy.",
+    "Typography: Use `Barlow Condensed` for headers, numbers, and key metrics. Use `DM Sans` for readable body content and labels. Keep font weight capped at 500 max throughout the app.",
+    "Color Constraints: Do NOT use blue or purple anywhere in this app. Rely entirely on the deep obsidian palette with `#FF5E1A` (Signal Orange) as the primary energetic accent. Status colors are restricted to semantic uses only.",
+    "The Streak Indicator (Flame + count) must not look like a button. Place it inline with a header or frequency tag (e.g. next to 'Current Week') to act as a read-only metric.",
+    "Every primary CTA button (e.g., 'Next' on onboarding, 'Start Workout') must be sticky and anchored to the bottom of the screen with proper safe area clearance, even if content above scrolls.",
+    "Whenever text overlaps images (like `dashboard_hero_bg` or `plan_detail_cover`), you must use an `expo-linear-gradient` scrim (transparent to ≥70% `surfaceInverse`) to guarantee contrast.",
+    "Include subtle haptics on streak check-ins, completing sets, and button toggles."
+  ]
+}
