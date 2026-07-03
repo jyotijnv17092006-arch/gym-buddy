@@ -1,16 +1,38 @@
-import { Text, View, StyleSheet, Image } from "react-native";
-
-const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+import { useEffect } from "react";
+import { View, ActivityIndicator, StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { colors } from "@/src/theme";
+import { getProfile } from "@/src/api";
 
 export default function Index() {
-  console.log(EXPO_PUBLIC_BACKEND_URL, "EXPO_PUBLIC_BACKEND_URL");
+  const router = useRouter();
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const userId = await AsyncStorage.getItem("user_id");
+        if (!userId) {
+          router.replace("/onboarding");
+          return;
+        }
+        // Validate existence
+        try {
+          await getProfile(userId);
+          router.replace("/(tabs)");
+        } catch {
+          await AsyncStorage.removeItem("user_id");
+          router.replace("/onboarding");
+        }
+      } catch {
+        router.replace("/onboarding");
+      }
+    })();
+  }, []);
 
   return (
-    <View style={styles.container}>
-      <Image
-        source={require("../assets/images/app-image.png")}
-        style={styles.image}
-      />
+    <View style={styles.container} testID="bootstrap-screen">
+      <ActivityIndicator size="large" color={colors.brand} />
     </View>
   );
 }
@@ -18,13 +40,8 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0c0c0c",
+    backgroundColor: colors.surface,
     alignItems: "center",
     justifyContent: "center",
-  },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "contain",
   },
 });
